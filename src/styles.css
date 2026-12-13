@@ -1,0 +1,1779 @@
+:root {
+  --bg-deep: #040611;
+  --aurora-cyan: #5eead4;
+  --aurora-sky: #38bdf8;
+  --aurora-lavender: #c084fc;
+  --aurora-rose: #f472b6;
+  --star-gold: #fef3c7;
+  --antique-gold: #d6b16a;
+  --antique-gold-soft: rgba(214, 177, 106, 0.42);
+  --glass-bg: rgba(11, 14, 34, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-main: rgba(248, 250, 255, 0.95);
+  --text-muted: rgba(218, 226, 255, 0.74);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #040611;
+  color: var(--text-main);
+  font-family: 'Noto Serif SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  touch-action: none;
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* ==================== Preloader Veil ==================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 45%, #120d1d 0%, #040611 72%);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+}
+
+.preloader-star {
+  font-size: 28px;
+  color: var(--star-gold);
+  text-shadow: 0 0 24px rgba(254, 243, 199, 0.85), 0 0 42px rgba(94, 234, 212, 0.45);
+  animation: pulseSoft 1.8s ease-in-out infinite;
+}
+
+.preloader-text {
+  font-size: 13.5px;
+  letter-spacing: 0.2em;
+  color: rgba(235, 240, 255, 0.78);
+}
+
+/* ==================== Act 1: Celestial Astrolabe Stargate UI ==================== */
+.stargate-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 22px;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
+}
+
+.stargate-top-caption {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stargate-eyebrow {
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  color: rgba(232, 200, 138, 0.90);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78), 0 0 18px rgba(214, 177, 106, 0.28);
+  animation: editorialReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stargate-poem {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 17px;
+  letter-spacing: 0.24em;
+  background: linear-gradient(120deg, #fffaf0 0%, #f5e2bc 50%, #e4f8f5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 22px rgba(214, 177, 106, 0.24));
+  animation: editorialReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.stargate-bottom-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  pointer-events: auto;
+  animation: editorialReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.stargate-subtip {
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: rgba(224, 232, 252, 0.70);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+}
+
+.gilded-enter-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 200, 138, 0.58);
+  background: linear-gradient(135deg, rgba(16, 16, 38, 0.72), rgba(38, 18, 52, 0.70));
+  color: #fff8ea;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(214, 177, 106, 0.18),
+    inset 0 1px 0 rgba(255, 242, 212, 0.34);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease, background 0.35s ease;
+}
+
+.gilded-enter-btn::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -115%;
+  width: 64%;
+  height: 140%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 222, 0.24), transparent);
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gilded-enter-btn .btn-star {
+  color: #f3d79b;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.gilded-enter-btn:hover {
+  transform: translateY(-2px) scale(1.025);
+  border-color: rgba(165, 243, 252, 0.78);
+  background: linear-gradient(135deg, rgba(18, 30, 50, 0.84), rgba(46, 22, 66, 0.82));
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.62),
+    0 0 36px rgba(94, 234, 212, 0.30),
+    inset 0 1px 0 rgba(255, 250, 236, 0.44);
+}
+
+.gilded-enter-btn:hover::before {
+  left: 145%;
+}
+
+.gilded-enter-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.gilded-enter-btn:hover .btn-star {
+  color: var(--aurora-cyan);
+  transform: rotate(90deg) scale(1.22);
+}
+
+/* ==================== Act 2: Seed Prompt ==================== */
+.seed-prompt {
+  position: fixed;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  z-index: 15;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease;
+}
+
+.seed-prompt-title {
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(94, 234, 212, 0.7), 0 0 36px rgba(192, 132, 252, 0.5);
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+.seed-prompt-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* ==================== Floating Crystal Bauble Hover Tooltip ==================== */
+.orb-tooltip {
+  position: fixed;
+  z-index: 18;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(14, 12, 28, 0.84), rgba(26, 16, 40, 0.82));
+  border: 1px solid rgba(232, 200, 138, 0.52);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.54),
+    0 0 22px rgba(214, 177, 106, 0.22),
+    inset 0 1px 0 rgba(255, 244, 220, 0.24);
+  transform: translate(18px, -50%) scale(1);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.orb-tooltip.hidden {
+  transform: translate(14px, -50%) scale(0.94);
+}
+
+.orb-tooltip-num {
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #f0d090;
+}
+
+.orb-tooltip-title {
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  color: #fff8ec;
+}
+
+/* ==================== Act 3 & 4: Minimalist Haute-Couture Floating HUD ==================== */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.hud-top-left {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  pointer-events: auto;
+}
+
+.hud-top-right {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  display: flex;
+  gap: 11px;
+  pointer-events: auto;
+}
+
+.hud-badge,
+.icon-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(13, 14, 32, 0.64), rgba(26, 16, 40, 0.56));
+  border: 1px solid rgba(232, 200, 138, 0.32);
+  backdrop-filter: blur(18px);
+  color: #fbf5ea;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: 0.13em;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 245, 224, 0.22);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.35s ease, background 0.32s ease;
+}
+
+.hud-badge.orb-pulse {
+  animation: orbBadgePulse 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#orb-count-text {
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #fce8bc;
+}
+
+.icon-pill {
+  cursor: pointer;
+}
+
+.icon-pill::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 60%;
+  height: 140%;
+  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 228, 0.20), transparent);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.icon-pill:hover {
+  border-color: rgba(232, 200, 138, 0.72);
+  background: linear-gradient(135deg, rgba(20, 22, 48, 0.78), rgba(40, 22, 58, 0.74));
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(214, 177, 106, 0.26),
+    inset 0 1px 0 rgba(255, 248, 232, 0.34);
+  transform: translateY(-1.5px);
+}
+
+.icon-pill:hover::after {
+  left: 145%;
+}
+
+.icon-pill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.pill-icon {
+  font-size: 14px;
+  color: #f0cf8c;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.icon-pill:hover .reset-icon {
+  transform: rotate(-48deg);
+  color: var(--aurora-cyan);
+}
+
+.icon-pill.spinning .reset-icon {
+  animation: iconSpinReset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-star {
+  color: #f2d28e;
+  text-shadow: 0 0 12px rgba(232, 200, 138, 0.85);
+}
+
+.hud-label {
+  color: rgba(236, 230, 224, 0.76);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.audio-bars i {
+  display: block;
+  width: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(to top, #e8c47a, var(--aurora-cyan));
+  animation: eqPulse 1.1s ease-in-out infinite;
+}
+
+.audio-bars i:nth-child(1) { height: 6px; animation-delay: 0s; }
+.audio-bars i:nth-child(2) { height: 12px; animation-delay: 0.22s; }
+.audio-bars i:nth-child(3) { height: 8px; animation-delay: 0.44s; }
+
+.audio-bars.muted i {
+  animation: none;
+  height: 3px !important;
+  opacity: 0.4;
+}
+
+/* ==================== Post-Stargate Floating Calligraphic "Merry Christmas" Banner ==================== */
+.merry-christmas-banner {
+  position: fixed;
+  top: 8.5vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  opacity: 0;
+}
+
+.merry-christmas-banner.showing {
+  animation: mcBannerEnter 1.5s cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+}
+
+.merry-christmas-banner.dissolving {
+  animation: mcBannerExit 1.05s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mc-ornament {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  color: rgba(242, 214, 152, 0.88);
+  text-shadow: 0 0 14px rgba(242, 214, 152, 0.65);
+}
+
+.mc-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(42px, 5.4vw, 66px);
+  line-height: 1.08;
+  letter-spacing: 0.10em;
+  background: linear-gradient(
+    115deg,
+    #fffaf0 0%,
+    #f9e2a8 26%,
+    #fbcfe8 52%,
+    #99f6e4 78%,
+    #fffaf0 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 4px 22px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 28px rgba(244, 114, 182, 0.34))
+    drop-shadow(0 0 16px rgba(254, 243, 199, 0.42));
+  animation: mcShimmerFlow 4.2s ease-in-out infinite;
+}
+
+.mc-sub {
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.40em;
+  color: rgba(232, 224, 214, 0.72);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* ==================== Single Couture Bottom Whisper Ribbon ==================== */
+.hud-bottom-center {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hud-whisper-bar {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(13, 13, 30, 0.58), rgba(28, 15, 42, 0.54));
+  border: 1px solid rgba(232, 200, 138, 0.34);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.46),
+    0 0 26px rgba(214, 177, 106, 0.10),
+    inset 0 1px 0 rgba(255, 246, 226, 0.22);
+  animation: whisperBreathe 5.5s ease-in-out infinite;
+}
+
+.hud-whisper-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 244, 218, 0.08) 48%,
+    rgba(165, 243, 252, 0.07) 54%,
+    transparent 80%
+  );
+  background-size: 260% 100%;
+  animation: whisperSheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.whisper-star {
+  font-size: 10px;
+  color: rgba(242, 210, 142, 0.86);
+  text-shadow: 0 0 10px rgba(242, 210, 142, 0.65);
+  animation: pulseSoft 3.2s ease-in-out infinite;
+}
+
+.whisper-star:last-child {
+  animation-delay: 1.6s;
+}
+
+.hud-tip {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: 0.15em;
+  color: rgba(252, 246, 236, 0.88);
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.hud-tip.fading {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+/* ==================== Toast ==================== */
+.toast {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0) scale(1);
+  z-index: 45;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 13, 30, 0.86), rgba(32, 16, 46, 0.84));
+  border: 1px solid rgba(232, 200, 138, 0.46);
+  backdrop-filter: blur(16px);
+  color: #fff7ea;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.52),
+    0 0 26px rgba(214, 177, 106, 0.20),
+    inset 0 1px 0 rgba(255, 246, 224, 0.24);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+}
+
+.toast.hidden {
+  transform: translateX(-50%) translateY(-10px) scale(0.96);
+}
+
+/* ==================== Modals ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 7, 13, 0.72);
+  backdrop-filter: blur(14px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 188, 144, 0.32);
+  background: rgba(18, 16, 20, 0.72);
+  color: rgba(244, 236, 222, 0.85);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+}
+
+.modal-close:hover {
+  background: rgba(214, 188, 144, 0.16);
+  border-color: rgba(214, 188, 144, 0.68);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* ==================== Act 3: Archival Cotton Polaroid / Gallery Print Card ==================== */
+.orb-open-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+}
+
+.orb-open-burst.active {
+  opacity: 1;
+}
+
+.orb-burst-ring {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* Understated champagne-silver hairline expansion (zero loud neon rings!) */
+.orb-burst-ring-outer {
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(235, 220, 192, 0.46);
+  box-shadow: 0 0 18px rgba(235, 220, 192, 0.18);
+}
+
+.orb-burst-ring-inner {
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(255, 248, 236, 0.38);
+}
+
+.orb-open-burst.active .orb-burst-ring-outer {
+  animation: orbRingExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.orb-open-burst.active .orb-burst-ring-inner {
+  animation: orbRingExpandInner 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards;
+}
+
+.orb-burst-star {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(255, 248, 235, 0.42) 0%, rgba(232, 212, 178, 0.12) 38%, transparent 70%);
+  filter: blur(4px);
+}
+
+.orb-open-burst.active .orb-burst-star {
+  animation: orbStarFlash 0.82s ease-out forwards;
+}
+
+.orb-burst-sparks {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.orb-burst-sparks i {
+  position: absolute;
+  width: 3.5px;
+  height: 3.5px;
+  margin: -1.75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 0%, rgba(235, 216, 180, 0.7) 65%, transparent 100%);
+  opacity: 0;
+}
+
+.orb-open-burst.active .orb-burst-sparks i:nth-child(1) { --tx: 0px; --ty: -200px; animation: orbSparkFly 0.90s cubic-bezier(0.16, 1, 0.3, 1) 0.02s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(2) { --tx: 158px; --ty: -146px; animation: orbSparkFly 0.94s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(3) { --tx: 218px; --ty: 12px; animation: orbSparkFly 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.03s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(4) { --tx: 148px; --ty: 162px; animation: orbSparkFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(5) { --tx: -10px; --ty: 205px; animation: orbSparkFly 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.02s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(6) { --tx: -162px; --ty: 148px; animation: orbSparkFly 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(7) { --tx: -220px; --ty: -16px; animation: orbSparkFly 0.89s cubic-bezier(0.16, 1, 0.3, 1) 0.03s forwards; }
+.orb-open-burst.active .orb-burst-sparks i:nth-child(8) { --tx: -152px; --ty: -150px; animation: orbSparkFly 0.94s cubic-bezier(0.16, 1, 0.3, 1) 0.06s forwards; }
+
+/* Authentic Heavyweight Archival Cotton Paper Instant Print (Zero Plastic / Zero Neon!) */
+.polaroid-card {
+  position: relative;
+  z-index: 2;
+  width: min(442px, 90vw);
+  padding: 0;
+  border-radius: 3px;
+  background-color: #f4efe6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, #f8f4ec 0%, #f1ebe0 56%, #ebe3d5 100%);
+  border: 1px solid rgba(255, 252, 245, 0.85);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.62),
+    0 12px 26px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(90, 74, 54, 0.14);
+  transform: rotate(-0.55deg) translateY(0) scale(1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.polaroid-card.orb-opening {
+  animation: polaroidCrystalUnfold 0.86s cubic-bezier(0.18, 0.92, 0.28, 1) both;
+}
+
+.modal-backdrop.hidden .polaroid-card {
+  transform: rotate(-1.5deg) translateY(22px) scale(0.95);
+}
+
+.polaroid-inner-frame {
+  position: relative;
+  padding: 18px 18px 28px;
+  border-radius: 2px;
+  border: none;
+  background: transparent;
+}
+
+/* Minimalist matte charcoal close button resting cleanly outside the paper corner */
+.polaroid-card .modal-close {
+  top: -13px;
+  right: -13px;
+  width: 30px;
+  height: 30px;
+  background: #1f1b18;
+  border: 1px solid rgba(244, 236, 222, 0.42);
+  color: #f4ece0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.polaroid-card .modal-close:hover {
+  background: #332c27;
+  border-color: rgba(244, 236, 222, 0.8);
+}
+
+/* Recessed matte analog photo well — adapts seamlessly to EVERY photo's exact natural aspect ratio (zero cropping!) */
+.polaroid-photo-wrap {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border-radius: 1px;
+  background: #181a22;
+  box-shadow:
+    inset 0 0 0 1px rgba(34, 26, 20, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.82);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: min(56vh, 460px);
+  object-fit: contain;
+  display: block;
+  border-radius: 1px;
+}
+
+/* Ultra-tall portrait photos (e.g. 9:20 phone screenshots): museum side-by-side book spread! */
+.polaroid-card.is-tall {
+  width: fit-content;
+  max-width: min(620px, 92vw);
+}
+
+.polaroid-card.is-tall .polaroid-inner-frame {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 268px);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 24px;
+  align-items: start;
+  padding: 18px 24px 18px 18px;
+}
+
+.polaroid-card.is-tall .polaroid-photo-wrap {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: auto;
+  height: min(68vh, 520px);
+}
+
+.polaroid-card.is-tall .polaroid-photo-wrap img {
+  width: auto;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+.polaroid-card.is-tall .polaroid-meta {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 8px;
+}
+
+.polaroid-card.is-tall .polaroid-title {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 18px;
+}
+
+.polaroid-card.is-tall .polaroid-caption {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: 12px;
+}
+
+.polaroid-card.orb-opening .polaroid-photo-wrap img {
+  animation: photoDevelopIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+/* Subtle natural paper-surface reflection sweep (restrained, never neon) */
+.polaroid-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(24, 20, 16, 0.14);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.polaroid-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: -120%;
+  width: 55%;
+  height: 160%;
+  transform: rotate(20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 252, 244, 0.06) 32%,
+    rgba(255, 252, 244, 0.24) 50%,
+    rgba(255, 252, 244, 0.06) 68%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.polaroid-card.orb-opening .polaroid-shimmer::after {
+  animation: polaroidLightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+
+.polaroid-card.orb-opening .polaroid-meta {
+  animation: textRiseIn 0.55s ease-out 0.24s both;
+}
+
+.polaroid-card.orb-opening .polaroid-title {
+  animation: textRiseIn 0.55s ease-out 0.32s both;
+}
+
+.polaroid-card.orb-opening .polaroid-caption {
+  animation: textRiseIn 0.6s ease-out 0.40s both;
+}
+
+.polaroid-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(112, 92, 68, 0.18);
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #847059;
+}
+
+.polaroid-ornament {
+  font-size: 9px;
+  color: #a68c6e;
+  opacity: 0.72;
+}
+
+.polaroid-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: #6e5c48;
+}
+
+.polaroid-title {
+  margin-top: 14px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #1f1a17;
+}
+
+.polaroid-caption {
+  margin-top: 9px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 13.8px;
+  line-height: 1.98;
+  color: #4f453d;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== Distant Mountain Secret Card — Minimalist Obsidian Vellum ==================== */
+.mountain-tooltip {
+  border-color: rgba(232, 200, 138, 0.65);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(214, 177, 106, 0.22);
+}
+
+.mountain-reveal-card {
+  position: relative;
+  width: min(520px, 90vw);
+  padding: 64px 44px 52px;
+  border-radius: 3px;
+  text-align: center;
+  background-color: #0e1017;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    linear-gradient(168deg, #13151f 0%, #0c0e15 100%);
+  border: 1px solid rgba(214, 186, 136, 0.28);
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(255, 246, 224, 0.10);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Single fine blind-embossed inner gallery rule */
+.mountain-reveal-card::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(214, 186, 136, 0.18);
+  pointer-events: none;
+}
+
+.mountain-reveal-card.revealing {
+  animation: mountainCardBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mountain-reveal-rings {
+  display: none;
+}
+
+.mountain-reveal-eyebrow {
+  position: relative;
+  z-index: 2;
+  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.36em;
+  color: rgba(206, 180, 134, 0.78);
+}
+
+/* Pure warm ivory-champagne letterpress calligraphy (no rainbow AI gradient!) */
+.mountain-reveal-message {
+  position: relative;
+  z-index: 2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(44px, 7vw, 62px);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: #f4ead6;
+  text-shadow: 0 2px 24px rgba(214, 184, 132, 0.22);
+}
+
+.mountain-reveal-sub {
+  position: relative;
+  z-index: 2;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 13.5px;
+  letter-spacing: 0.18em;
+  color: rgba(228, 220, 208, 0.72);
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 186, 136, 0.22);
+  margin-bottom: 8px;
+}
+
+.mountain-letter-cta {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  padding: 11px 28px;
+  border-radius: 2px;
+  border: 1px solid rgba(214, 186, 136, 0.45);
+  background: rgba(214, 186, 136, 0.06);
+  box-shadow: none;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: #f2e5cb;
+}
+
+.mountain-letter-cta:hover {
+  border-color: rgba(235, 210, 162, 0.82);
+  background: rgba(214, 186, 136, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes mountainCardBloom {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== Act 4: Fine Cotton Wax-Sealed Envelope & Archival Letter Stationery ==================== */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.envelope-stage.hidden,
+.letter-paper.hidden {
+  display: none !important;
+}
+
+.envelope-banner {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: rgba(238, 224, 198, 0.86);
+}
+
+/* Heavyweight Matte Midnight-Espresso Cotton Envelope (Smythson / Parisian Stationery) */
+.wax-envelope {
+  position: relative;
+  width: min(410px, 88vw);
+  height: 252px;
+  border-radius: 3px;
+  border: 1px solid rgba(212, 186, 140, 0.34);
+  background-color: #1c191c;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(162deg, #252024 0%, #191619 55%, #141215 100%);
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.72),
+    0 10px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 246, 228, 0.10);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+  font-family: inherit;
+  color: #f3eadc;
+}
+
+.wax-envelope:hover {
+  transform: translateY(-5px);
+  border-color: rgba(226, 200, 154, 0.56);
+  box-shadow:
+    0 42px 92px rgba(0, 0, 0, 0.78),
+    0 14px 30px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 246, 228, 0.14);
+}
+
+.envelope-gold-border {
+  position: absolute;
+  inset: 12px;
+  border-radius: 1px;
+  border: 1px solid rgba(212, 186, 140, 0.18);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Realistic folded V-flap with soft physical cast shadow */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 132px;
+  background: linear-gradient(180deg, #2a2428 0%, #1f1b1f 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.48));
+  z-index: 2;
+}
+
+.envelope-flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 245, 226, 0.06), transparent 45%);
+}
+
+.envelope-body {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 38px;
+  gap: 11px;
+}
+
+/* Authentic Sculpted Matte Oxblood Sealing-Wax Stamp (no neon glow!) */
+.wax-seal {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 49% 51% 50% 48% / 51% 49% 50% 50%;
+  background: radial-gradient(circle at 36% 30%, #9b3540 0%, #76202a 56%, #4e131a 100%);
+  border: none;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.62),
+    inset 0 2px 4px rgba(255, 210, 200, 0.22),
+    inset 0 -3px 6px rgba(32, 6, 10, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  color: rgba(238, 216, 178, 0.82);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 208, 162, 0.28);
+  box-shadow: inset 0 1px 3px rgba(34, 6, 10, 0.55);
+}
+
+.wax-envelope:hover .wax-seal {
+  transform: scale(1.05);
+}
+
+.envelope-to {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: 16.5px;
+  letter-spacing: 0.24em;
+  color: #f4ecde;
+}
+
+.envelope-hint {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
+  color: rgba(208, 182, 138, 0.72);
+}
+
+/* Archival Heavyweight Ivory Cotton Rag Stationery Letter */
+.letter-paper {
+  position: relative;
+  width: min(576px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 3px;
+  background-color: #f7f3eb;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #faf7f0 0%, #f5efe4 60%, #efe7d9 100%);
+  border: 1px solid rgba(255, 252, 246, 0.85);
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.68),
+    0 12px 28px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(100, 82, 60, 0.14);
+}
+
+.letter-gold-frame {
+  position: relative;
+  padding: 30px 42px 28px;
+  border-radius: 1px;
+  border: 1px solid rgba(134, 112, 84, 0.28);
+  box-shadow: none;
+}
+
+.letter-close {
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border-color: rgba(124, 102, 76, 0.30);
+  color: #6b5844;
+}
+
+.letter-close:hover {
+  background: rgba(124, 102, 76, 0.10);
+  border-color: rgba(100, 80, 56, 0.65);
+  color: #241b14;
+}
+
+.letter-header {
+  text-align: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(134, 112, 84, 0.20);
+}
+
+.letter-ornament {
+  font-family: 'Cinzel', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.42em;
+  color: #967c5c;
+}
+
+.letter-header h2 {
+  margin-top: 10px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 0.20em;
+  color: #241b16;
+}
+
+.letter-subtitle {
+  margin-top: 6px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #7d6b57;
+}
+
+.letter-content {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 2.0;
+  letter-spacing: 0.055em;
+  color: #2f2620;
+  min-height: 200px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 28px,
+    rgba(134, 112, 84, 0.06) 28px,
+    rgba(134, 112, 84, 0.06) 29px
+  );
+}
+
+.letter-content p {
+  text-indent: 2em;
+}
+
+.letter-content p:first-child {
+  text-indent: 0;
+  font-weight: 500;
+  color: #5e222c;
+}
+
+.letter-footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(134, 112, 84, 0.18);
+  text-align: right;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: 13.5px;
+  letter-spacing: 0.16em;
+  color: #6e2632;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.letter-footer.visible {
+  opacity: 1;
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate3d(16px, -32px, 0);
+    opacity: 0.65;
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1.15); }
+}
+
+@keyframes orbRingExpand {
+  0% {
+    transform: scale(0.18);
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.85);
+    opacity: 0;
+  }
+}
+
+@keyframes orbRingExpandInner {
+  0% {
+    transform: scale(0.15) rotate(0deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(2.45) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orbStarFlash {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  38% {
+    transform: scale(1.45);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes orbSparkFly {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx), var(--ty), 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes polaroidCrystalUnfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translateY(34px) scale(0.84) rotate(-2.4deg) rotateX(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) scale(1) rotate(-0.55deg) rotateX(0deg);
+  }
+}
+
+@keyframes photoDevelopIn {
+  0% {
+    opacity: 0.25;
+    filter: brightness(1.65) saturate(0.55) blur(6px);
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) saturate(1) blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes polaroidLightSweep {
+  0% {
+    left: -120%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    left: 165%;
+    opacity: 0;
+  }
+}
+
+@keyframes textRiseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorialReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes orbBadgePulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+  }
+  38% {
+    transform: scale(1.07);
+    border-color: rgba(254, 243, 199, 0.92);
+    box-shadow: 0 0 32px rgba(254, 243, 199, 0.45), 0 0 18px rgba(94, 234, 212, 0.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+  }
+}
+
+@keyframes iconSpinReset {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes mcBannerEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(18px) scale(0.94);
+    letter-spacing: 0.22em;
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    letter-spacing: 0.10em;
+    filter: blur(0);
+  }
+}
+
+@keyframes mcBannerExit {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-16px) scale(1.03);
+    filter: blur(6px);
+  }
+}
+
+@keyframes mcShimmerFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes whisperBreathe {
+  0%, 100% {
+    border-color: rgba(232, 200, 138, 0.30);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.46), 0 0 22px rgba(214, 177, 106, 0.08), inset 0 1px 0 rgba(255, 246, 226, 0.22);
+  }
+  50% {
+    border-color: rgba(232, 200, 138, 0.50);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.46), 0 0 30px rgba(214, 177, 106, 0.18), inset 0 1px 0 rgba(255, 246, 226, 0.30);
+  }
+}
+
+@keyframes whisperSheen {
+  0% { background-position: 200% 0%; }
+  100% { background-position: -100% 0%; }
+}
+
+/* ==================== Mobile Portrait & Touch Adaptation ==================== */
+@media (pointer: coarse) {
+  .orb-tooltip,
+  .mountain-tooltip {
+    display: none !important;
+  }
+
+  .hud-whisper-bar.is-mobile-action {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .hud-whisper-bar.is-mobile-action:active {
+    transform: scale(0.98);
+    border-color: rgba(165, 243, 252, 0.72);
+  }
+}
+
+@media (max-width: 640px) {
+  .stargate-ui {
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .stargate-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .stargate-poem {
+    font-size: 14.5px;
+    letter-spacing: 0.14em;
+    max-width: 92vw;
+  }
+
+  .gilded-enter-btn {
+    padding: 11px 22px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+
+  .stargate-subtip {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    max-width: 88vw;
+    text-align: center;
+  }
+
+  .hud-top-left {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    left: 12px;
+  }
+
+  .hud-top-right {
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    gap: 8px;
+  }
+
+  .hud-badge {
+    padding: 7px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .hud-label {
+    display: none;
+  }
+
+  .icon-pill {
+    padding: 8px 12px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .icon-pill > span:last-child {
+    display: none;
+  }
+
+  .hud-bottom-center {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+  }
+
+  .hud-whisper-bar {
+    padding: 8px 14px;
+    gap: 7px;
+    max-width: 100%;
+  }
+
+  .hud-tip {
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .merry-christmas-banner .mc-title {
+    font-size: clamp(28px, 9.5vw, 44px);
+  }
+
+  .merry-christmas-banner .mc-sub {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+
+  .toast {
+    max-width: calc(100vw - 28px);
+    font-size: 12px;
+    padding: 9px 16px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .mountain-reveal-card {
+    width: min(92vw, 380px);
+    padding: 36px 22px 28px;
+  }
+
+  .mountain-reveal-message {
+    font-size: clamp(28px, 8.8vw, 40px);
+  }
+
+  .wax-envelope {
+    width: min(88vw, 340px);
+    height: 210px;
+  }
+
+  .letter-paper {
+    width: min(92vw, 440px);
+    max-height: 82dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .letter-gold-frame {
+    padding: 28px 20px 24px;
+  }
+
+  .letter-content {
+    font-size: 14px;
+    line-height: 1.95;
+  }
+}
+
+/* ==================== Private AES-256-GCM Starlight Vault Gate ==================== */
+.vault-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 42%, rgba(20, 14, 42, 0.88) 0%, rgba(4, 6, 17, 0.96) 72%);
+  backdrop-filter: blur(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+}
+
+.vault-gate.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vault-card {
+  width: min(92vw, 420px);
+  padding: 36px 28px 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(232, 200, 138, 0.38);
+  background: linear-gradient(155deg, rgba(14, 15, 36, 0.88), rgba(22, 14, 40, 0.92));
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(214, 177, 106, 0.14),
+    inset 0 1px 0 rgba(255, 245, 222, 0.18);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.vault-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  color: rgba(232, 200, 138, 0.88);
+}
+
+.vault-title {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: #fff8ea;
+}
+
+.vault-sub {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  color: rgba(214, 224, 252, 0.72);
+  margin-bottom: 10px;
+}
+
+.vault-input-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vault-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 200, 138, 0.42);
+  background: rgba(6, 8, 22, 0.76);
+  color: #fff8ea;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vault-input:focus {
+  border-color: rgba(94, 234, 212, 0.78);
+  box-shadow: 0 0 22px rgba(94, 234, 212, 0.2);
+}
+
+.vault-input.shake {
+  animation: vaultShake 0.4s ease;
+}
+
+.vault-submit-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.vault-error {
+  min-height: 18px;
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(214, 224, 252, 0.75);
+}
+
+.vault-error.is-error {
+  color: #fda4af;
+}
+
+@keyframes vaultShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
